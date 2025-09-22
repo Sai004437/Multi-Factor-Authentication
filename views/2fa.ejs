@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Factor Authentication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('/images/index.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+        .container.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #DDD7C7; /* Updated */
+        }
+        p {
+            color: #DDD7C7; /* Updated */
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        form { display: flex; flex-direction: column; }
+        .input-group { text-align: left; margin-bottom: 20px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #DDD7C7; /* Updated */
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(204, 204, 204, 0.5);
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #DDD7C7; /* Updated */
+            text-align: center;
+            letter-spacing: 2px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+        }
+        button {
+            padding: 12px 20px;
+            color: #DDD7C7; /* Updated */
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+        .message.success {
+            background-color: rgba(40, 167, 69, 0.15);
+            color: #DDD7C7; /* Updated */
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+        .message.error {
+            background-color: rgba(217, 83, 79, 0.15);
+            color: #DDD7C7; /* Updated */
+            border: 1px solid rgba(217, 83, 79, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <h1>Two-Factor Authentication</h1>
+        <p>A verification code has been sent to your email.</p>
+        <form action="/2fa" method="post">
+            <div class="input-group">
+                <label for="token">Enter Verification Code</label>
+                <input type="text" name="token" id="token" required autocomplete="off">
+            </div>
+            <button type="submit">Verify</button>
+        </form>
+
+        <% if (typeof message !== 'undefined' && message) { %>
+            <div class="message <%= message.toLowerCase().includes('successful') ? 'success' : 'error' %>">
+                <%= message %>
+            </div>
+        <% } %>
+
+    </div>
+    <script>
+        window.addEventListener('load', () => {
+            document.getElementById('main-container').classList.add('visible');
+        });
+    </script>
+</body>
+</html>

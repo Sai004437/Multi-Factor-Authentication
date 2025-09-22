@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - 2FA Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('/images/index.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #DDD7C7; /* Updated */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+        .container.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        h1 {
+            font-weight: 600;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #DDD7C7; /* Updated */
+        }
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: #DDD7C7; /* Updated */
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            padding: 12px 30px;
+            border-radius: 50px;
+            margin: 10px;
+            font-weight: 400;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .nav-links a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <h1>WELCOME</h1>
+        <div class="nav-links">
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            document.getElementById('main-container').classList.add('visible');
+        });
+    </script>
+</body>
+</html>
